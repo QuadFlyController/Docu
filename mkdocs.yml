@@ -1,0 +1,23 @@
+site_name: QuadFlyController
+site_url: https://QuadFlyController.docu
+theme:
+  name: material
+  logo: assets/FlyControllerLogoPNGSmaller.png
+  favicon: assets/FlyControllerLogoPNGSmaller.png
+  palette:
+    # Palette toggle for light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night 
+        name: Switch to dark mode
+      primary: pink
+
+    # Palette toggle for dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+      primary: pink
+    
