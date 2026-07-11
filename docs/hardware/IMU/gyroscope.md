@@ -37,9 +37,9 @@ When the structure begins to rotate, the Coriolis force acting on the moving pro
 
 <figure style="text-align: center; margin: 1.5em auto;">
   <div style="display: flex; gap: 10px; justify-content: center; align-items: center;">
-    <img src="../../../../assets/MPU6050-Accel-Gyro-Working-Roll-Mode-Output.gif" style="width: 30%; max-width: 220px; height: auto;" alt="Roll">
-    <img src="../../../../assets/MPU6050-Accel-Gyro-Working-Pitch-Mode-Output.gif" style="width: 30%; max-width: 220px; height: auto;" alt="Pitch">
-    <img src="../../../../assets/MPU6050-Accel-Gyro-Working-Yaw-Mode-Output.gif" style="width: 30%; max-width: 220px; height: auto;" alt="Yaw">
+    <img src="../../../assets/MPU6050-Accel-Gyro-Working-Roll-Mode-Output.gif" style="width: 30%; max-width: 220px; height: auto;" alt="Roll">
+    <img src="../../../assets/MPU6050-Accel-Gyro-Working-Pitch-Mode-Output.gif" style="width: 30%; max-width: 220px; height: auto;" alt="Pitch">
+    <img src="../../../assets/MPU6050-Accel-Gyro-Working-Yaw-Mode-Output.gif" style="width: 30%; max-width: 220px; height: auto;" alt="Yaw">
   </div>
   
   <figcaption style="margin-top: 15px; font-size: 0.85em; color: #808080;">
