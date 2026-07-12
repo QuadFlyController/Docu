@@ -39,8 +39,11 @@ nav:
       - Overview: hardware/components.md
       - Microcontroller: hardware/microcontroller.md
       - IMU (Inertial Measurement Unit):
-          - Overview: hardware/imu/index.md
-          - Accelerometer: hardware/imu/accelerometer.md
-          - Gyroscope: hardware/imu/gyroscope.md
-          - Magnetometer: hardware/imu/magnetometer.md
+          - Overview: hardware/IMU/index.md
+          - Accelerometer: hardware/IMU/accelerometer.md
+          - Gyroscope: hardware/IMU/gyroscope.md
+          - Magnetometer: hardware/IMU/magnetometer.md
       - Barometer: hardware/barometer.md
+
+extra_css:
+  - stylesheets/extra.css
