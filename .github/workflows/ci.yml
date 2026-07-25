@@ -4,26 +4,38 @@ on:
     branches:
       - master
       - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+
 permissions:
   contents: write
+
 jobs:
-  deploy:
+  # Deploy to main GitHub Pages site on push to main/master
+  deploy-main:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Configure Git Credentials
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
-      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
-      - uses: actions/cache@v4
-        with:
-          key: mkdocs-material-${{ env.cache_id }}
-          path: .cache
-          restore-keys: |
-            mkdocs-material-
       - run: pip install mkdocs-material
       - run: mkdocs gh-deploy --force
+
+  # Build preview artifact for Pull Requests
+  preview-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+      - run: pip install mkdocs-material
+      - run: mkdocs build
+      - name: Upload PR Site Preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-preview-pr-${{ github.event.number }}
+          path: site/
