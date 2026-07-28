@@ -1,191 +1,191 @@
-# Protocolos de comunicación del STM32F411
+# STM32F411 Communication Protocols
 
-**STM32F411** — Arm Cortex-M4 @ 100 MHz, FPU, hasta 512 KB Flash / 128 KB SRAM.
-
----
-
-## 0. Panorama de periféricos de comunicación
-
-| Interfaz | Cantidad | Velocidad máx. | Bus interno | Notas |
-|----------|----------|----------------|-------------|-------|
-| USART/UART | 3 (USART1, USART2, USART6) | 12.5 Mbit/s (USART1/6), 6.25 Mbit/s (USART2) | APB2 / APB1 | Soporta LIN, IrDA, ISO 7816, control de módem |
-| SPI / I2S | 5 (SPI1–SPI5) | hasta 50 Mbit/s | APB2 / APB1 | SPI2 y SPI3 con I2S full-duplex multiplexado |
-| I2C | 3 (I2C1, I2C2, I2C3) | 400 kHz (Fast mode) | APB1 | Compatible SMBus / PMBus |
-| USB OTG FS | 1 | 12 Mbit/s (Full-Speed) | AHB | PHY integrado; se usa para DFU |
-| SWD (depuración) | 1 | — | Núcleo (SW-DP) | Flasheo y debug |
-| SDIO | 1 | — | AHB | SD/MMC (no es tema de este doc) |
-
-> Todas las señales lógicas del STM32F411 operan a **3.3 V**. No aplicar 5 V a los pines, especialmente a SWD/USB.
+**STM32F411** — Arm Cortex-M4 @ 100 MHz, FPU, up to 512 KB Flash / 128 KB SRAM.
 
 ---
 
-## 1. Flasheo: USB DFU y SWD
+## 0. Overview of communication peripherals
 
-Son las dos vías principales para cargar el firmware al chip. No son buses de datos entre periféricos, sino mecanismos para programar la memoria Flash.
+| Interface | Count | Max. speed | Internal bus | Notes |
+|-----------|-------|------------|--------------|-------|
+| USART/UART | 3 (USART1, USART2, USART6) | 12.5 Mbit/s (USART1/6), 6.25 Mbit/s (USART2) | APB2 / APB1 | Supports LIN, IrDA, ISO 7816, modem control |
+| SPI / I2S | 5 (SPI1–SPI5) | up to 50 Mbit/s | APB2 / APB1 | SPI2 and SPI3 with full-duplex multiplexed I2S |
+| I2C | 3 (I2C1, I2C2, I2C3) | 400 kHz (Fast mode) | APB1 | SMBus / PMBus compatible |
+| USB OTG FS | 1 | 12 Mbit/s (Full-Speed) | AHB | Integrated PHY; used for DFU |
+| SWD (debug) | 1 | — | Core (SW-DP) | Flashing and debug |
+| SDIO | 1 | — | AHB | SD/MMC (not covered in this doc) |
+
+> All STM32F411 logic signals operate at **3.3 V**. Do not apply 5 V to the pins, especially SWD/USB.
+
+---
+
+## 1. Flashing: USB DFU and SWD
+
+These are the two main ways to load firmware onto the chip. They are not data buses between peripherals, but mechanisms to program the Flash memory.
 
 ### 1.1 SWD (Serial Wire Debug)
 
-Interfaz de 2 hilos del núcleo Arm Cortex-M para **programar y depurar** (leer/escribir memoria y registros, poner breakpoints, ejecutar paso a paso).
+A 2-wire interface of the Arm Cortex-M core used to **program and debug** (read/write memory and registers, set breakpoints, single-step execution).
 
-**Pines:**
+**Pins:**
 
-| Señal | Función |
-|-------|---------|
-| SWDIO | Datos bidireccionales (PA13) |
-| SWCLK | Reloj (PA14) |
-| NRST | Reset (opcional pero recomendado) |
-| GND / 3V3 | Referencia / alimentación |
+| Signal | Function |
+|--------|----------|
+| SWDIO | Bidirectional data (PA13) |
+| SWCLK | Clock (PA14) |
+| NRST | Reset (optional but recommended) |
+| GND / 3V3 | Reference / power |
 
-**Características:**
-- Requiere una sonda: **ST-LINK** (integrada en placas Nucleo/Discovery), J-Link, etc.
-- Es el método más completo: permite depuración en vivo, no solo flasheo.
-- Los pines SW-DP incorporan pull-up/pull-down internos.
-- Es la vía más robusta para recuperar un chip "bloqueado" por firmware defectuoso.
-- Herramientas típicas: STM32CubeProgrammer, OpenOCD, STM32CubeIDE.
+**Features:**
+- Requires a probe: **ST-LINK** (built into Nucleo/Discovery boards), J-Link, etc.
+- It is the most complete method: allows live debugging, not just flashing.
+- The SW-DP pins include internal pull-up/pull-down resistors.
+- It is the most robust way to recover a chip "bricked" by faulty firmware.
+- Typical tools: STM32CubeProgrammer, OpenOCD, STM32CubeIDE.
 
 ### 1.2 USB DFU (Device Firmware Upgrade)
 
-Permite flashear el chip **por USB, sin sonda externa**, usando el *bootloader de sistema* grabado de fábrica en la ROM del STM32 (no se puede borrar). En la familia STM32F4 el bootloader soporta USB DFU de forma nativa.
+Lets you flash the chip **over USB, without an external probe**, using the *system bootloader* burned into the STM32 ROM at the factory (cannot be erased). On the STM32F4 family the bootloader natively supports USB DFU.
 
-**Cómo se entra al modo DFU:**
-1. Poner el pin **BOOT0 = 1** (a 3.3 V). Con BOOT0 = 0 el chip arranca desde la Flash de usuario.
-2. Reset (o reconectar alimentación).
-3. Conectar el cable USB; el equipo detecta un dispositivo DFU.
+**How to enter DFU mode:**
+1. Set pin **BOOT0 = 1** (to 3.3 V). With BOOT0 = 0 the chip boots from user Flash.
+2. Reset (or reconnect power).
+3. Connect the USB cable; the computer detects a DFU device.
 
-**Configuración de arranque (BOOT):**
+**Boot configuration (BOOT):**
 
-| BOOT1 | BOOT0 | Modo de arranque |
-|-------|-------|------------------|
-| x | 0 | Flash principal (programa de usuario) |
-| 0 | 1 | Memoria de sistema (bootloader / DFU) |
-| 1 | 1 | SRAM embebida |
+| BOOT1 | BOOT0 | Boot mode |
+|-------|-------|-----------|
+| x | 0 | Main Flash (user program) |
+| 0 | 1 | System memory (bootloader / DFU) |
+| 1 | 1 | Embedded SRAM |
 
-**Detalles importantes:**
-- La Flash de usuario empieza en la dirección **0x08000000**.
-- Requiere un **cristal externo** (HSE): sin él, el USB DFU del STM32F4 no funciona porque no puede generar el reloj de 48 MHz que necesita el USB.
-- Tras flashear, hay que **regresar BOOT0 a 0** y resetear para que corra el programa (error común: dejarlo en 1 y quedar atrapado en el bootloader).
-- Herramientas: STM32CubeProgrammer (modo USB), `dfu-util`, DfuSe.
-- También existe un bootloader por **UART** como alternativa si no hay ST-LINK ni USB funcional.
-- Referencia oficial: nota de aplicación **AN2606** (describe el bootloader de sistema de cada variante STM32).
+**Important details:**
+- User Flash starts at address **0x08000000**.
+- Requires an **external crystal** (HSE): without it, USB DFU on the STM32F4 does not work because it cannot generate the 48 MHz clock the USB needs.
+- After flashing, you must **set BOOT0 back to 0** and reset so the program runs (common mistake: leaving it at 1 and staying stuck in the bootloader).
+- Tools: STM32CubeProgrammer (USB mode), `dfu-util`, DfuSe.
+- A **UART** bootloader also exists as an alternative if there is no working ST-LINK or USB.
+- Official reference: application note **AN2606** (describes the system bootloader of each STM32 variant).
 
-**Comparación rápida:**
+**Quick comparison:**
 
 | | SWD | USB DFU |
 |--|-----|---------|
-| Hardware extra | Sí (sonda ST-LINK/J-Link) | No (solo cable USB) |
-| Depuración en vivo | Sí | No (solo flasheo) |
-| Recuperar chip bloqueado | Sí | Sí (bootloader en ROM) |
-| Requiere cristal externo | No | Sí |
+| Extra hardware | Yes (ST-LINK/J-Link probe) | No (just a USB cable) |
+| Live debugging | Yes | No (flashing only) |
+| Recover bricked chip | Yes | Yes (bootloader in ROM) |
+| Requires external crystal | No | Yes |
 
 ---
 
 ## 2. I2C (Inter-Integrated Circuit)
 
-Bus **síncrono, half-duplex, de 2 hilos**, con arquitectura maestro-esclavo y direccionamiento. Ideal para conectar muchos sensores/periféricos lentos con pocos pines.
+A **synchronous, half-duplex, 2-wire** bus with a master-slave architecture and addressing. Ideal for connecting many slow sensors/peripherals with few pins.
 
-**Señales:**
+**Signals:**
 
-| Señal | Descripción |
-|-------|-------------|
-| SCL | Reloj (Serial Clock), generado por el maestro |
-| SDA | Datos bidireccionales (Serial Data) |
+| Signal | Description |
+|--------|-------------|
+| SCL | Clock (Serial Clock), generated by the master |
+| SDA | Bidirectional data (Serial Data) |
 
-**Ejemplo de pines (I2C1):** SCL = PB6, SDA = PB7.
+**Example pins (I2C1):** SCL = PB6, SDA = PB7.
 
-**Características en el STM32F411:**
-- 3 interfaces: I2C1, I2C2, I2C3 (todas en el bus APB1).
-- Velocidades: Standard mode 100 kHz, Fast mode 400 kHz.
-- Direccionamiento de 7 y 10 bits.
-- Compatible con **SMBus** y **PMBus**.
-- Ambas líneas son *open-drain*: **requieren resistencias de pull-up** externas (típico 4.7 kΩ a 3.3 V).
+**Features on the STM32F411:**
+- 3 interfaces: I2C1, I2C2, I2C3 (all on the APB1 bus).
+- Speeds: Standard mode 100 kHz, Fast mode 400 kHz.
+- 7-bit and 10-bit addressing.
+- Compatible with **SMBus** and **PMBus**.
+- Both lines are *open-drain*: **they require external pull-up resistors** (typically 4.7 kΩ to 3.3 V).
 
-**Ventajas / desventajas:**
-- Solo 2 cables para múltiples dispositivos en el mismo bus (cada uno con su dirección única).
-- Más lento que SPI; el número de dispositivos lo limita la capacitancia del bus y las direcciones disponibles.
+**Pros / cons:**
+- Only 2 wires for multiple devices on the same bus (each with its own unique address).
+- Slower than SPI; the number of devices is limited by bus capacitance and available addresses.
 
-**Usos típicos:** sensores (IMU, temperatura, presión), EEPROM, expansores de GPIO, RTC externos, pantallas OLED pequeñas.
+**Typical uses:** sensors (IMU, temperature, pressure), EEPROM, GPIO expanders, external RTCs, small OLED displays.
 
 ---
 
 ## 3. SPI (Serial Peripheral Interface)
 
-Bus **síncrono, full-duplex**, maestro-esclavo, de alta velocidad. Usa una línea de selección por cada esclavo.
+A **synchronous, full-duplex**, master-slave, high-speed bus. It uses one select line per slave.
 
-**Señales:**
+**Signals:**
 
-| Señal | Descripción |
-|-------|-------------|
-| SCK | Reloj, generado por el maestro |
-| MOSI | Master Out / Slave In (datos del maestro al esclavo) |
-| MISO | Master In / Slave Out (datos del esclavo al maestro) |
-| NSS / CS | Chip Select (selecciona el esclavo, activo en bajo) |
+| Signal | Description |
+|--------|-------------|
+| SCK | Clock, generated by the master |
+| MOSI | Master Out / Slave In (data from master to slave) |
+| MISO | Master In / Slave Out (data from slave to master) |
+| NSS / CS | Chip Select (selects the slave, active low) |
 
-**Ejemplo de pines (SPI1):** SCK = PA5, MISO = PA6, MOSI = PA7.
+**Example pins (SPI1):** SCK = PA5, MISO = PA6, MOSI = PA7.
 
-**Características en el STM32F411:**
-- 5 interfaces SPI (SPI1–SPI5), hasta **50 Mbit/s**.
-- SPI1, SPI4 y SPI5 en APB2 (100 MHz); SPI2 y SPI3 en APB1 (50 MHz).
-- SPI2 y SPI3 comparten el bloque con **I2S** (audio) multiplexado en full-duplex.
-- Modo de reloj configurable con **CPOL** (polaridad) y **CPHA** (fase) → 4 modos SPI (0–3). Ambos extremos deben usar el mismo modo.
-- Soporta modo TI y transferencias por DMA.
+**Features on the STM32F411:**
+- 5 SPI interfaces (SPI1–SPI5), up to **50 Mbit/s**.
+- SPI1, SPI4 and SPI5 on APB2 (100 MHz); SPI2 and SPI3 on APB1 (50 MHz).
+- SPI2 and SPI3 share the block with **I2S** (audio), multiplexed in full-duplex.
+- Configurable clock mode with **CPOL** (polarity) and **CPHA** (phase) → 4 SPI modes (0–3). Both ends must use the same mode.
+- Supports TI mode and DMA transfers.
 
-**Ventajas / desventajas:**
-- Mucho más rápido que I2C y full-duplex (transmite y recibe a la vez).
-- Consume más pines: una línea CS por cada esclavo adicional.
-- No hay direccionamiento ni ACK por hardware (la selección se hace por CS).
+**Pros / cons:**
+- Much faster than I2C and full-duplex (transmits and receives at the same time).
+- Uses more pins: one CS line per additional slave.
+- No hardware addressing or ACK (selection is done via CS).
 
-**Usos típicos:** memorias Flash externas, pantallas TFT, tarjetas SD (modo SPI), ADC/DAC de alta velocidad, módulos de radio.
+**Typical uses:** external Flash memories, TFT displays, SD cards (SPI mode), high-speed ADC/DAC, radio modules.
 
 ---
 
 ## 4. USART / UART
 
-**UART** = comunicación serial **asíncrona** (sin línea de reloj compartida; ambos extremos acuerdan un *baud rate*).
-**USART** = el mismo periférico pero que además soporta modo **síncrono** (con línea de reloj) y protocolos extra.
+**UART** = **asynchronous** serial communication (no shared clock line; both ends agree on a *baud rate*).
+**USART** = the same peripheral but which also supports **synchronous** mode (with a clock line) and extra protocols.
 
-**Señales:**
+**Signals:**
 
-| Señal | Descripción |
-|-------|-------------|
-| TX | Transmisión |
-| RX | Recepción |
-| CK | Reloj (solo en modo síncrono / USART) |
-| RTS / CTS | Control de flujo por hardware (opcional) |
+| Signal | Description |
+|--------|-------------|
+| TX | Transmit |
+| RX | Receive |
+| CK | Clock (synchronous / USART mode only) |
+| RTS / CTS | Hardware flow control (optional) |
 
-**Conexión:** el TX de un dispositivo va al RX del otro y viceversa (cruzado). Ambos deben compartir GND y usar el mismo baud rate (p. ej. 9600, 115200 bit/s).
+**Connection:** the TX of one device goes to the RX of the other and vice versa (crossed). Both must share GND and use the same baud rate (e.g. 9600, 115200 bit/s).
 
-**Características en el STM32F411:**
+**Features on the STM32F411:**
 - 3 interfaces: **USART1, USART2, USART6**.
-- USART1 y USART6 en APB2 → hasta **12.5 Mbit/s**; USART2 en APB1 → hasta **6.25 Mbit/s**.
-- Formato configurable: 8/9 bits de datos, paridad, 1/2 bits de stop.
-- Modos y protocolos adicionales: **LIN**, **IrDA**, **ISO 7816** (smartcard), control de módem (RTS/CTS), modo síncrono con reloj.
-- Soporta transferencias por DMA.
+- USART1 and USART6 on APB2 → up to **12.5 Mbit/s**; USART2 on APB1 → up to **6.25 Mbit/s**.
+- Configurable format: 8/9 data bits, parity, 1/2 stop bits.
+- Additional modes and protocols: **LIN**, **IrDA**, **ISO 7816** (smartcard), modem control (RTS/CTS), synchronous mode with clock.
+- Supports DMA transfers.
 
-**Full-duplex / asíncrono:**
-- Full-duplex: TX y RX independientes, pueden operar simultáneamente.
-- Asíncrono: no necesita línea de reloj, solo sincronización por baud rate.
+**Full-duplex / asynchronous:**
+- Full-duplex: independent TX and RX, can operate simultaneously.
+- Asynchronous: needs no clock line, only baud-rate synchronization.
 
-**Usos típicos:** consola de depuración (printf por serial), GPS, módulos Bluetooth/WiFi (comandos AT), comunicación PC↔MCU mediante convertidor USB-serial, bootloader UART.
+**Typical uses:** debug console (printf over serial), GPS, Bluetooth/WiFi modules (AT commands), PC↔MCU communication via a USB-to-serial converter, UART bootloader.
 
 ---
 
-## 5. Resumen comparativo de buses de datos
+## 5. Data bus comparison summary
 
-| Característica | UART/USART | I2C | SPI |
-|---------------|------------|-----|-----|
-| Sincronía | Asíncrono (USART también síncrono) | Síncrono | Síncrono |
-| N.º de hilos | 2 (TX/RX) | 2 (SCL/SDA) | 3 + 1 CS por esclavo |
+| Characteristic | UART/USART | I2C | SPI |
+|----------------|------------|-----|-----|
+| Synchronicity | Asynchronous (USART also synchronous) | Synchronous | Synchronous |
+| Number of wires | 2 (TX/RX) | 2 (SCL/SDA) | 3 + 1 CS per slave |
 | Duplex | Full-duplex | Half-duplex | Full-duplex |
-| Topología | Punto a punto | Bus multi-esclavo (por dirección) | Bus multi-esclavo (por CS) |
-| Reloj compartido | No | Sí | Sí |
-| Velocidad (F411) | hasta 12.5 Mbit/s | hasta 400 kHz | hasta 50 Mbit/s |
-| Pull-ups externos | No | Sí | No |
-| Mejor para | Enlaces punto a punto, PC/módulos | Muchos sensores lentos | Periféricos rápidos |
+| Topology | Point-to-point | Multi-slave bus (by address) | Multi-slave bus (by CS) |
+| Shared clock | No | Yes | Yes |
+| Speed (F411) | up to 12.5 Mbit/s | up to 400 kHz | up to 50 Mbit/s |
+| External pull-ups | No | Yes | No |
+| Best for | Point-to-point links, PC/modules | Many slow sensors | Fast peripherals |
 
 ---
 
-## Referencias
+## References
 
-- Datasheet STM32F411xC/xE (STMicroelectronics).
+- STM32F411xC/xE datasheet (STMicroelectronics).
 - Reference manual RM0383 (STM32F411).
 - Application note AN2606 — STM32 microcontroller system memory boot mode.
