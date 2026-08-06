@@ -48,10 +48,11 @@ The microcontroller acts as the **central processing unit** of the drone’s fli
 
 The microcontroller continuously reads information from onboard sensors, including:
 
-- **Accelerometer** – measures linear acceleration  
-- **Gyroscope** – measures angular velocity  
-- **Magnetometer** – determines heading  
-- **Barometer** – estimates altitude  
+- [**Accelerometer**](IMU/accelerometer.md) – measures linear acceleration  
+- [**Gyroscope**](IMU/gyroscope.md) – measures angular velocity  
+- [**Magnetometer**](IMU/magnetometer.md) – determines heading  
+- [**Barometer**](barometer.md) – estimates altitude  
+
 
 This data allows the microcontroller to determine the drone’s **orientation, movement, altitude, and heading**.
 
