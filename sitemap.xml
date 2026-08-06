@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://QuadFlyController.docu/</loc>
+         <lastmod>2026-08-06</lastmod>
+    </url>
+    <url>
+         <loc>https://QuadFlyController.docu/hardware/barometer/</loc>
+         <lastmod>2026-08-06</lastmod>
+    </url>
+    <url>
+         <loc>https://QuadFlyController.docu/hardware/components/</loc>
+         <lastmod>2026-08-06</lastmod>
+    </url>
+    <url>
+         <loc>https://QuadFlyController.docu/hardware/microcontroller/</loc>
+         <lastmod>2026-08-06</lastmod>
+    </url>
+    <url>
+         <loc>https://QuadFlyController.docu/hardware/IMU/</loc>
+         <lastmod>2026-08-06</lastmod>
+    </url>
+    <url>
+         <loc>https://QuadFlyController.docu/hardware/IMU/accelerometer/</loc>
+         <lastmod>2026-08-06</lastmod>
+    </url>
+    <url>
+         <loc>https://QuadFlyController.docu/hardware/IMU/gyroscope/</loc>
+         <lastmod>2026-08-06</lastmod>
+    </url>
+    <url>
+         <loc>https://QuadFlyController.docu/hardware/IMU/magnetometer/</loc>
+         <lastmod>2026-08-06</lastmod>
+    </url>
+</urlset>

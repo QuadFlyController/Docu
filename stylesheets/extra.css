@@ -1,0 +1,18 @@
+/* Center all figure elements globally */
+figure {
+  text-align: center;
+  margin: 1.5em auto;
+}
+
+/* Style all captions uniformly */
+figure figcaption {
+  font-size: 0.8em !important; /* Forces the small caption size everywhere */
+  color: var(--md-typeset-color--muted, #808080); /* Uses theme variables if available, falls back to grey */
+  margin-top: 12px;
+  line-height: 1.4;
+}
+
+/* Optional: Subtle styling for links inside captions */
+figure figcaption a {
+  text-decoration: underline;
+}

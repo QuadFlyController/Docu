@@ -1,0 +1,1383 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://QuadFlyController.docu/hardware/microcontroller/">
+      
+      
+        <link rel="prev" href="../components/">
+      
+      
+        <link rel="next" href="../IMU/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/FlyControllerLogoPNGSmaller.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Microcontroller - QuadFlyController</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="pink" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#what-is-a-microcontroller" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="QuadFlyController" class="md-header__button md-logo" aria-label="QuadFlyController" data-md-component="logo">
+      
+  <img src="../../assets/FlyControllerLogoPNGSmaller.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            QuadFlyController
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Microcontroller
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="pink" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="pink" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="QuadFlyController" class="md-nav__button md-logo" aria-label="QuadFlyController" data-md-component="logo">
+      
+  <img src="../../assets/FlyControllerLogoPNGSmaller.png" alt="logo">
+
+    </a>
+    QuadFlyController
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flight Controller Components
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Flight Controller Components
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Microcontroller
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Microcontroller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core-components-of-a-microcontroller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Components of a Microcontroller
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Components of a Microcontroller">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-central-processing-unit-cpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Central Processing Unit (CPU)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-inputoutput-peripherals-io" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Input/Output Peripherals (I/O)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-examples-of-microcontrollers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Examples of Microcontrollers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role-of-the-microcontroller-in-a-flight-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role of the Microcontroller in a Flight Controller
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Role of the Microcontroller in a Flight Controller">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sensor-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensor Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-time-processing-and-control-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-Time Processing and Control Algorithms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#motor-control-and-maneuver-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motor Control and Maneuver Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#communication-and-system-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Communication and System Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-time-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-Time Operation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stm32f411ceu6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        STM32F411CEU6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-peripherals-of-the-stm32f411ceu6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Peripherals of the STM32F411CEU6
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Main Peripherals of the STM32F411CEU6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#general-purpose-inputoutput-gpio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General-Purpose Input/Output (GPIO)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timers-and-counters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timers and Counters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analog-to-digital-converter-adc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analog-to-Digital Converter (ADC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usartuart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        USART/UART
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spi-serial-peripheral-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SPI (Serial Peripheral Interface)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i2c-inter-integrated-circuit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I²C (Inter-Integrated Circuit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usb-20-full-speed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        USB 2.0 Full-Speed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#direct-memory-access-dma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Direct Memory Access (DMA)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-vectored-interrupt-controller-nvic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested Vectored Interrupt Controller (NVIC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pulse-width-modulation-pwm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pulse Width Modulation (PWM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IMU (Inertial Measurement Unit)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IMU (Inertial Measurement Unit)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IMU/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IMU/accelerometer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accelerometer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IMU/gyroscope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gyroscope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IMU/magnetometer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Magnetometer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../barometer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Barometer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core-components-of-a-microcontroller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Components of a Microcontroller
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Components of a Microcontroller">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-central-processing-unit-cpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Central Processing Unit (CPU)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-inputoutput-peripherals-io" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Input/Output Peripherals (I/O)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-examples-of-microcontrollers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Examples of Microcontrollers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role-of-the-microcontroller-in-a-flight-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role of the Microcontroller in a Flight Controller
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Role of the Microcontroller in a Flight Controller">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sensor-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensor Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-time-processing-and-control-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-Time Processing and Control Algorithms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#motor-control-and-maneuver-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motor Control and Maneuver Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#communication-and-system-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Communication and System Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-time-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-Time Operation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stm32f411ceu6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        STM32F411CEU6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-peripherals-of-the-stm32f411ceu6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Peripherals of the STM32F411CEU6
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Main Peripherals of the STM32F411CEU6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#general-purpose-inputoutput-gpio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General-Purpose Input/Output (GPIO)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timers-and-counters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timers and Counters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analog-to-digital-converter-adc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analog-to-Digital Converter (ADC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usartuart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        USART/UART
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spi-serial-peripheral-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SPI (Serial Peripheral Interface)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i2c-inter-integrated-circuit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I²C (Inter-Integrated Circuit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usb-20-full-speed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        USB 2.0 Full-Speed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#direct-memory-access-dma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Direct Memory Access (DMA)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-vectored-interrupt-controller-nvic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested Vectored Interrupt Controller (NVIC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pulse-width-modulation-pwm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pulse Width Modulation (PWM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="what-is-a-microcontroller">What is a Microcontroller?</h1>
+<p>A <strong>microcontroller</strong> is a compact integrated circuit that functions as a complete computer on a single chip. It is designed to control electronic devices and execute dedicated tasks automatically within embedded systems. Unlike a general-purpose computer, a microcontroller is optimized to run a specific program repeatedly with low power consumption and high reliability.</p>
+<h2 id="core-components-of-a-microcontroller">Core Components of a Microcontroller</h2>
+<p>A typical microcontroller integrates three essential components:</p>
+<h3 id="1-central-processing-unit-cpu"><strong>1. Central Processing Unit (CPU)</strong></h3>
+<p>Executes program instructions and performs arithmetic and logical operations.</p>
+<h3 id="2-memory"><strong>2. Memory</strong></h3>
+<ul>
+<li><strong>Flash:</strong> Stores the program.</li>
+<li><strong>RAM:</strong> Holds temporary data during execution.</li>
+<li><strong>EEPROM:</strong> Retains information even when power is removed (present in many MCUs).</li>
+</ul>
+<h3 id="3-inputoutput-peripherals-io"><strong>3. Input/Output Peripherals (I/O)</strong></h3>
+<p>Interfaces that allow communication with external devices such as sensors, motors, displays, communication modules, and actuators.</p>
+<p>Common peripherals include:</p>
+<ul>
+<li>Timers  </li>
+<li>Analog-to-Digital Converters (ADC)  </li>
+<li>PWM modules  </li>
+<li>UART  </li>
+<li>SPI  </li>
+<li>I²C  </li>
+</ul>
+<h2 id="common-examples-of-microcontrollers">Common Examples of Microcontrollers</h2>
+<p>Some widely used microcontrollers include:</p>
+<ul>
+<li><strong>ATmega328P</strong> (Arduino Uno)  </li>
+<li><strong>ESP32</strong>  </li>
+<li><strong>STM32 family</strong>  </li>
+<li><strong>PIC</strong>  </li>
+<li><strong>8051 family</strong></li>
+</ul>
+<p>The choice of microcontroller depends on factors such as processing power, memory capacity, communication interfaces, energy consumption, and application requirements.</p>
+<h2 id="role-of-the-microcontroller-in-a-flight-controller">Role of the Microcontroller in a Flight Controller</h2>
+<p>The microcontroller acts as the <strong>central processing unit</strong> of the drone’s flight controller. It is responsible for collecting sensor data, processing it in real time, and generating precise control signals that keep the aircraft stable and responsive.</p>
+<hr />
+<h3 id="sensor-data-acquisition">Sensor Data Acquisition</h3>
+<p>The microcontroller continuously reads information from onboard sensors, including:</p>
+<ul>
+<li><a href="../IMU/accelerometer/"><strong>Accelerometer</strong></a> – measures linear acceleration  </li>
+<li><a href="../IMU/gyroscope/"><strong>Gyroscope</strong></a> – measures angular velocity  </li>
+<li><a href="../IMU/magnetometer/"><strong>Magnetometer</strong></a> – determines heading  </li>
+<li><a href="../barometer/"><strong>Barometer</strong></a> – estimates altitude  </li>
+</ul>
+<p>This data allows the microcontroller to determine the drone’s <strong>orientation, movement, altitude, and heading</strong>.</p>
+<hr />
+<h3 id="real-time-processing-and-control-algorithms">Real-Time Processing and Control Algorithms</h3>
+<p>To maintain stable flight, the microcontroller uses algorithms such as:</p>
+<ul>
+<li><strong>Sensor fusion</strong> – combines multiple sensor inputs for accurate attitude estimation  </li>
+<li><strong>PID control (Proportional–Integral–Derivative)</strong> – calculates corrections needed to stabilize the drone  </li>
+</ul>
+<p>These calculations must be performed within <strong>milliseconds</strong>, ensuring fast reaction to changes in motion or external disturbances.</p>
+<hr />
+<h3 id="motor-control-and-maneuver-execution">Motor Control and Maneuver Execution</h3>
+<p>After processing sensor data, the microcontroller generates:</p>
+<ul>
+<li><strong>PWM signals</strong>  </li>
+<li><strong>Digital control signals</strong></li>
+</ul>
+<p>These are sent to the <strong>Electronic Speed Controllers (ESCs)</strong>, which adjust the speed of each brushless motor.</p>
+<p>This enables maneuvers such as:</p>
+<ul>
+<li>Takeoff and landing  </li>
+<li>Hovering  </li>
+<li>Turning  </li>
+<li>Pitch, roll, and yaw  </li>
+<li>Rapid stabilization during turbulence  </li>
+</ul>
+<hr />
+<h3 id="communication-and-system-management">Communication and System Management</h3>
+<p>The microcontroller also manages communication with external modules:</p>
+<ul>
+<li><strong>GPS</strong>  </li>
+<li><strong>Radio receiver</strong>  </li>
+<li><strong>Telemetry systems</strong>  </li>
+<li><strong>Additional sensors or peripherals</strong></li>
+</ul>
+<p>It can perform safety-related tasks such as:</p>
+<ul>
+<li>Battery voltage monitoring  </li>
+<li>Failsafe activation  </li>
+<li>Return-to-home procedures  </li>
+<li>Autonomous navigation modes  </li>
+</ul>
+<hr />
+<h3 id="real-time-operation">Real-Time Operation</h3>
+<p>All tasks must be executed in <strong>real time</strong>, often within microseconds to milliseconds.<br />
+This ensures:</p>
+<ul>
+<li>Stable flight  </li>
+<li>Accurate control  </li>
+<li>Fast response to pilot commands  </li>
+<li>Safe operation under changing conditions  </li>
+</ul>
+<hr />
+<p>The microcontroller’s ability to integrate sensor data, run control algorithms, and command motors makes it the <strong>core component</strong> of any modern drone flight controller.</p>
+<h2 id="stm32f411ceu6">STM32F411CEU6</h2>
+<p>The microcontroller used in this project is the STM32F411CEU6 is a 32-bit microcontroller developed by STMicroelectronics and based on the ARM Cortex-M4 architecture. It is designed for high-performance embedded applications such as drones, robotics, industrial automation, IoT devices, and real-time control systems.</p>
+<p>It operates at a clock frequency of up to 100 MHz and includes 512 KB of Flash memory for program storage and 128 KB of SRAM for data processing. The Cortex-M4 core also features a Floating Point Unit (FPU) and Digital Signal Processing (DSP) instructions, making it well suited for mathematical calculations, sensor data processing, motor control, and digital filtering.</p>
+<h2 id="main-peripherals-of-the-stm32f411ceu6">Main Peripherals of the STM32F411CEU6</h2>
+<p>The <strong>STM32F411CEU6</strong> includes a wide variety of integrated peripherals that allow it to communicate with external devices, process analog and digital signals, and perform real-time control tasks without requiring additional hardware.</p>
+<hr />
+<h3 id="general-purpose-inputoutput-gpio"><strong>General-Purpose Input/Output (GPIO)</strong></h3>
+<p>Configurable pins used as digital inputs or outputs to interface with switches, LEDs, relays, sensors, and other electronic components.</p>
+<h3 id="timers-and-counters"><strong>Timers and Counters</strong></h3>
+<p>High‑resolution timers used to generate precise delays, measure frequency, create PWM signals, and control motors or servos. Essential for real‑time embedded applications.</p>
+<h3 id="analog-to-digital-converter-adc"><strong>Analog-to-Digital Converter (ADC)</strong></h3>
+<p>Converts analog voltages from sensors into digital values. Commonly used with temperature sensors, potentiometers, current sensors, and battery monitoring.</p>
+<h3 id="usartuart"><strong>USART/UART</strong></h3>
+<p>Provides asynchronous serial communication with GPS modules, Bluetooth modules, computers, and wireless transceivers.</p>
+<h3 id="spi-serial-peripheral-interface"><strong>SPI (Serial Peripheral Interface)</strong></h3>
+<p>High‑speed synchronous communication interface for displays, memory devices, sensors, wireless modules, and other high‑speed peripherals.</p>
+<h3 id="i2c-inter-integrated-circuit"><strong>I²C (Inter-Integrated Circuit)</strong></h3>
+<p>Two‑wire communication protocol widely used for sensors, EEPROMs, RTCs, and IMUs such as the MPU6050.</p>
+<h3 id="usb-20-full-speed"><strong>USB 2.0 Full-Speed</strong></h3>
+<p>Enables direct communication with a computer for programming, debugging, firmware updates, or data transfer.</p>
+<h3 id="direct-memory-access-dma"><strong>Direct Memory Access (DMA)</strong></h3>
+<p>Transfers data between peripherals and memory without continuous CPU intervention, improving efficiency and freeing processing time.</p>
+<h3 id="nested-vectored-interrupt-controller-nvic"><strong>Nested Vectored Interrupt Controller (NVIC)</strong></h3>
+<p>Handles hardware interrupts with very low latency, allowing immediate responses to sensor updates, communication requests, or timer events.</p>
+<h3 id="pulse-width-modulation-pwm"><strong>Pulse Width Modulation (PWM)</strong></h3>
+<p>Generated by timer peripherals to control brushless motors through ESCs, adjust LED brightness, or position servo motors.</p>
+<hr />
+<p>Together, these peripherals enable the <strong>STM32F411CEU6</strong> to perform complex embedded applications such as drone flight control, robotics, industrial automation, Internet of Things (IoT) devices, and real‑time data acquisition systems. Its combination of high processing performance and versatile peripherals makes it one of the most popular microcontrollers for advanced embedded designs.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
