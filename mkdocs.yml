@@ -43,6 +43,7 @@ nav:
           - Accelerometer: hardware/IMU/accelerometer.md
           - Gyroscope: hardware/IMU/gyroscope.md
           - Magnetometer: hardware/IMU/magnetometer.md
+          - ICM-42688-P Driver Evaluation: hardware/IMU/icm42688p_driver.md
       - Barometer: hardware/barometer.md
 
 extra_css:
