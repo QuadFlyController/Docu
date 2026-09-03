@@ -37,7 +37,9 @@ nav:
   - Home: index.md
   - Flight Controller Components:
       - Overview: hardware/components.md
-      - Microcontroller: hardware/microcontroller.md
+      - Microcontroller:
+          - Overview: hardware/microcontroller/index.md
+          - Communication Protocols: hardware/microcontroller/communication_protocols.md
       - IMU (Inertial Measurement Unit):
           - Overview: hardware/IMU/index.md
           - Accelerometer: hardware/IMU/accelerometer.md
