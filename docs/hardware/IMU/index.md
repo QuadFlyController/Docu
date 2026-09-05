@@ -14,3 +14,7 @@ The capabilities of an IMU depend on the number of integrated sensors, typically
 * 6-DoF: Uses only an accelerometer and a gyroscope (3 axes of acceleration + 3 axes of rotation).
 
 * 9-DoF: Adds a 3-axis magnetometer to the 6-DoF setup for absolute orientation tracking relative to Earth's magnetic north.
+
+## Driver Selection
+
+* [ICM-42688-P Driver Library Evaluation](icm42688p_driver.md)
